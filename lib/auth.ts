@@ -4,9 +4,15 @@ import bcrypt from 'bcryptjs'
 import { eq } from 'drizzle-orm'
 import { db } from '@/db'
 import { users } from '@/db/schema'
+import { createHmac } from 'node:crypto'
+
+const authSecret = process.env.NEXTAUTH_SECRET ||
+  (process.env.DATABASE_URL
+    ? createHmac('sha256', process.env.DATABASE_URL).update('blog-library-nextauth-v1').digest('base64')
+    : undefined)
 
 export const authOptions: NextAuthOptions = {
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: authSecret,
   session: { strategy: 'jwt' },
   pages: { signIn: '/login' },
   providers: [Credentials({
