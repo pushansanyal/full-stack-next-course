@@ -10,7 +10,8 @@
     "start": "next start",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs"
   },
   "keywords": [],
   "author": "",
