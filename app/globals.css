@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-slate-50 text-slate-900 antialiased; }
+main { @apply mx-auto max-w-4xl px-5 py-8; }
+h1 { @apply mb-5 text-3xl font-bold; }
+h2 { @apply mb-3 text-2xl font-semibold; }
+h3 { @apply mb-2 text-xl font-semibold; }
+a { @apply text-teal-700 underline-offset-4 hover:underline; }
+button, .button { @apply rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white hover:bg-teal-800 disabled:opacity-50; }
+input:not([type=hidden]) { @apply rounded border border-slate-300 bg-white px-3 py-2 text-slate-900; }
+label { @apply flex flex-col gap-1 font-medium; }
+form { @apply space-y-3; }
+.card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; }
+.error { @apply text-sm text-red-700; }
+.markdown h1 { @apply text-4xl; }
+.markdown p { @apply my-4 leading-7; }
+.markdown ul { @apply my-4 list-disc pl-6; }
